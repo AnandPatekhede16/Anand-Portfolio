@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-space-950: #04070d;
+  --color-space-900: #080e1a;
+  --color-space-850: #0c1424;
+  --color-space-800: #111b2e;
+  --color-starlight: #7dd3fc;
+  --color-nebula: #a5b4fc;
+}
+
+@layer base {
+  html {
+    background-color: #04070d;
+    color: #eef2f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 35%, rgba(165, 180, 252, 0.045), transparent 60%);
+  }
+
+  ::selection {
+    background-color: rgba(125, 211, 252, 0.24);
+    color: #f8fafc;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(13, 21, 36, 0.72) 0%, rgba(8, 13, 24, 0.62) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-panel-hover {
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(125, 211, 252, 0.34);
+  box-shadow: 0 20px 48px -24px rgba(2, 8, 23, 0.9), 0 0 0 1px rgba(125, 211, 252, 0.08) inset;
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04070d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
